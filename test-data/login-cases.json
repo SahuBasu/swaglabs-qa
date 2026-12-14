@@ -1,0 +1,14 @@
+[
+{ "name": "valid login", "userEnv": "STANDARD_USER", "passEnv": "PASSWORD",
+"expectSuccess": true, "tag": "@smoke" },
+{ "name": "wrong password", "userEnv": "STANDARD_USER", "pass": "wrong123",
+"error": "Epic sadface: Username and password do not match any user in thisservice", "tag": "@regression" },
+{ "name": "empty username", "user": "", "passEnv": "PASSWORD", "error":
+"Epic sadface: Username is required", "tag": "@regression" },
+{ "name": "empty password", "userEnv": "STANDARD_USER", "pass": "",
+"error": "Epic sadface: Password is required", "tag": "@regression" },
+{ "name": "empty both fields", "user": "", "pass": "", "error": "Epicsadface: Username is required", "tag": "@regression" },
+{ "name": "locked out user", "userEnv": "LOCKED_USER", "passEnv":
+"PASSWORD", "error": "Epic sadface: Sorry, this user has been locked out.",
+"tag": "@smoke" }
+]
