@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/test';
-const products = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce LabsOnesie'];
+const products = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Onesie'];
 test('cart: add three, remove one', { tag: '@smoke' }, async ({ inventory,
 cart }) => {
 await inventory.goto();

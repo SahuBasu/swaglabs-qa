@@ -10,8 +10,12 @@ expectSuccess?: boolean;
 error?: string;
 tag: string;
 };
-const resolve = (literal?: string, envKey?: string) =>
-envKey ? process.env[envKey] ?? '' : literal ?? '';
+const resolve = (literal?: string, envKey?: string) => {
+if (!envKey) return literal ?? '';
+const value = process.env[envKey];
+if (!value) throw new Error(`${envKey} must be set to run this login case`);
+return value;
+};
 // Login tests must start logged out, so drop the saved session.
 test.use({ storageState: { cookies: [], origins: [] } });
 for (const c of cases as LoginCase[]) {

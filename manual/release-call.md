@@ -1,0 +1,3 @@
+# Release call
+
+I would block release on BUG-04 (catalog prices differ by account), BUG-01 (all product images are wrong for `problem_user`), and BUG-02 (the Z-to-A sort fails for `problem_user`). Incorrect prices can change purchase decisions and undermine checkout trust; broken imagery misrepresents the catalog; and broken sorting makes products harder to find. I would require fixes and retests before release, or a documented product-owner decision with a clear workaround. BUG-03 and BUG-05 also need owners; the performance finding should be repeated against an agreed response-time target before it is used as a release gate.

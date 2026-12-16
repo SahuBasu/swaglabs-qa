@@ -40,8 +40,9 @@ await this.page.getByTestId(`remove-${this.slug(name)}`).click();
 async priceOf(name: string): Promise<number> {
 const card = this.page.getByTestId('inventory-item').filter({ hasText:
 name });
-const text = await card.getByTestId('inventory-itemprice').textContent();
-return Number(text!.replace('$', ''));
+const text = await card.getByTestId('inventory-item-price').textContent();
+if (!text) throw new Error(`Price not found for ${name}`);
+return Number(text.replace('$', ''));
 }
 async openCart() {
 await this.cartLink.click();

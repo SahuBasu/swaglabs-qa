@@ -20,5 +20,5 @@ const total = CheckoutPage.money(await checkout.total.textContent());
 expect(itemTotal).toBeCloseTo(expectedItemTotal, 2);
 expect(total).toBeCloseTo(itemTotal + tax, 2);
 await checkout.finishButton.click();
-await expect(checkout.completeHeader).toHaveText('Thank you for yourorder!');
+await expect(checkout.completeHeader).toHaveText('Thank you for your order!');
 });
