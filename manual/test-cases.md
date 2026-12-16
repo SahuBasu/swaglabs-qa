@@ -2,6 +2,8 @@
 
 The table contains 20 cases across the requested flows. Automation status refers to the current suite; manual cases are planned coverage and were not all executed during the short exploratory session. Priority uses P1 (urgent) through P4 (low). Test types: Positive, Negative, Boundary, or Exploratory.
 
+Automate repeatable, high-value flows and boundary checks such as login, sorting, cart, and checkout because they have clear expected results and provide consistent regression feedback. Keep exploratory account comparisons, keyboard/usability review, and less-frequent navigation or reset checks manual because they benefit from human observation and judgment.
+
 | ID | Title | Preconditions | Steps | Test data | Expected result | Priority | Type | Coverage |
 |---|---|---|---|---|---|---|---|---|
 | TC-01 | Valid login | Logged out | Enter credentials; select Login | `standard_user` | Products inventory opens | P1 | Positive | Automated, smoke |

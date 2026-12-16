@@ -49,7 +49,7 @@ The CLI summary reported 33 passing outcomes because `test.fail()` marks the two
 
 ### Red-Green CI Demonstration
 
-The assessment demonstration is in [PR 11](https://github.com/SahuBasu/swaglabs-qa/pull/11) on branch `assessment/red-green-demo`. The PR remains open intentionally and has not been merged.
+The assessment demonstration is in [PR 5](https://github.com/SahuBasu/swaglabs-qa/pull/5) on branch `assessment/red-green-demo`. The PR remains open intentionally and has not been merged.
 
 Commits:
 
@@ -63,7 +63,7 @@ Commits:
 
 **GREEN phase:** [Workflow run 49798018715](https://github.com/SahuBasu/swaglabs-qa/actions/runs/49798018715) completed successfully: Chromium passed, Firefox passed, and both matrix jobs succeeded (2/2). The workflow took 54 seconds and uploaded two artifacts.
 
-The earlier deliberately broken cart test in [PR 1](https://github.com/SahuBasu/swaglabs-qa/pull/1) and its revert in [PR 4](https://github.com/SahuBasu/swaglabs-qa/pull/4) were separate historical attempts. PR 11 is the single-PR red-green demonstration for this assessment.
+The earlier deliberately broken cart test in [PR 1](https://github.com/SahuBasu/swaglabs-qa/pull/1) and its revert in [PR 4](https://github.com/SahuBasu/swaglabs-qa/pull/4) were separate historical attempts. PR 5 is the single-PR red-green demonstration for this assessment.
 
 ## 5. What to automate next and what to keep manual
 
@@ -78,7 +78,7 @@ For a suspected flaky test, compare its run history and failure step, inspect th
 ## 7. Known limitations and next improvements
 
 - The demo is shared and public; its account-specific defects and response times can vary. The measured performance comparison in the manual report is one observation, not an agreed service-level threshold.
-- The latest documented full-suite results are local; PR 11 documents the smoke-workflow red-and-green demonstration across Chromium and Firefox. The PR remains open intentionally and has not been merged.
+- The latest documented full-suite results are local; PR 5 documents the smoke-workflow red-and-green demonstration across Chromium and Firefox. The PR remains open intentionally and has not been merged.
 - The suggested 45-minute exploratory session was not completed. Side-menu/reset, mobile layouts, product details, and broader non-standard-account paths remain to explore.
 - The current configuration uses one worker to avoid concurrent pressure on the live demo. This favors repeatability over local speed. WebKit, API coverage, accessibility automation, and linting are not included.
 - Original assessment implementation time was not recorded; the time section below reports that limitation instead of estimating it.
