@@ -26,7 +26,7 @@ await loginPage.login(resolve(c.user, c.userEnv), resolve(c.pass,
 c.passEnv));
 if (c.expectSuccess) {
 await expect(page).toHaveURL(/inventory\.html/);
-await expect(inventory.title).toHaveText('Products (intentional demo failure)');
+await expect(inventory.title).toHaveText('Products');
 } else {
 await expect(loginPage.error).toHaveText(c.error!);
 await expect(page).not.toHaveURL(/inventory\.html/);
