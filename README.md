@@ -47,7 +47,23 @@ Local full-suite run on 2026-12-16, Playwright 1.66.0, Chromium and Firefox, one
 
 The CLI summary reported 33 passing outcomes because `test.fail()` marks the two defect demonstrations as expected. The progress output marked both with `x`. An earlier parallel run had 12 Firefox timeouts; the final serial run and sequential Firefox smoke/regression reruns did not reproduce them.
 
-GitHub history currently has a successful `main` run on an earlier revision ([run 9](https://github.com/SahuBasu/swaglabs-qa/actions/runs/49554317194)). The deliberately broken cart test failed in [PR 1](https://github.com/SahuBasu/swaglabs-qa/pull/1); the successful revert is a separate [PR 4](https://github.com/SahuBasu/swaglabs-qa/pull/4). The local repairs have not been pushed, so they have no remote CI result. The brief's single-PR red-and-green demonstration remains incomplete.
+### Red-Green CI Demonstration
+
+The assessment demonstration is in [PR 11](https://github.com/SahuBasu/swaglabs-qa/pull/11) on branch `assessment/red-green-demo`. The PR remains open intentionally and has not been merged.
+
+Commits:
+
+- `f825e8d` — Intentional smoke-test failure.
+- `9408d37` — Restore the valid-login assertion.
+- `5ea5022` — Install both browsers in CI matrix jobs.
+
+**RED phase:** [Workflow run 49794523217](https://github.com/SahuBasu/swaglabs-qa/actions/runs/49794523217) used the deliberately incorrect expected title `Products (intentional demo failure)` in `tests/login.spec.ts`. The application showed `Products`, so the valid-login smoke test failed in both Chromium and Firefox.
+
+**Intermediate CI issue:** [Workflow run 49795408726](https://github.com/SahuBasu/swaglabs-qa/actions/runs/49795408726) followed restoration of the correct assertion. Chromium passed, but Firefox failed during shared authentication setup because that setup project uses Chromium by default while the Firefox job had installed only Firefox. Its required Chromium executable was missing. The workflow was corrected to install both browsers in each matrix job with `npx playwright install --with-deps chromium firefox`; the Chromium/Firefox matrix and smoke commands were preserved.
+
+**GREEN phase:** [Workflow run 49798018715](https://github.com/SahuBasu/swaglabs-qa/actions/runs/49798018715) completed successfully: Chromium passed, Firefox passed, and both matrix jobs succeeded (2/2). The workflow took 54 seconds and uploaded two artifacts.
+
+The earlier deliberately broken cart test in [PR 1](https://github.com/SahuBasu/swaglabs-qa/pull/1) and its revert in [PR 4](https://github.com/SahuBasu/swaglabs-qa/pull/4) were separate historical attempts. PR 11 is the single-PR red-green demonstration for this assessment.
 
 ## 5. What to automate next and what to keep manual
 
@@ -62,7 +78,7 @@ For a suspected flaky test, compare its run history and failure step, inspect th
 ## 7. Known limitations and next improvements
 
 - The demo is shared and public; its account-specific defects and response times can vary. The measured performance comparison in the manual report is one observation, not an agreed service-level threshold.
-- The latest full run is local. The current staged repair has not run in GitHub Actions, and the assessment's red-and-green evidence is not on one PR.
+- The latest documented full-suite results are local; PR 11 documents the smoke-workflow red-and-green demonstration across Chromium and Firefox. The PR remains open intentionally and has not been merged.
 - The suggested 45-minute exploratory session was not completed. Side-menu/reset, mobile layouts, product details, and broader non-standard-account paths remain to explore.
 - The current configuration uses one worker to avoid concurrent pressure on the live demo. This favors repeatability over local speed. WebKit, API coverage, accessibility automation, and linting are not included.
 - Original assessment implementation time was not recorded; the time section below reports that limitation instead of estimating it.
