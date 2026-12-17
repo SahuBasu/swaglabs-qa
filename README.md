@@ -49,7 +49,7 @@ The CLI summary reported 33 passing outcomes because `test.fail()` marks the two
 
 ### Red-Green CI Demonstration
 
-The assessment demonstration is in [PR 5](https://github.com/SahuBasu/swaglabs-qa/pull/5) on branch `assessment/red-green-demo`. The PR remains open intentionally and has not been merged.
+The assessment red-green demonstration was conducted in PR 5(https://github.com/SahuBasu/swaglabs-qa/pull/5) on branch assessment/red-green-demo. PR #5 was subsequently merged into main on December 17, 2026.
 
 Commits:
 
