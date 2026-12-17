@@ -2,8 +2,12 @@
 # Playwright
 node_modules/
 .env
+.env.*
+!.env.example
+.mcp.json
+.claude/settings.local.json
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
-/playwright/.auth/
+**/playwright/.auth/
